@@ -1,0 +1,110 @@
+.back-button {
+    position: fixed;
+    top: -15px;
+    /* Робимо її блоковим елементом для коректного відображення, якщо це Link */
+    display: inline-flex; 
+    align-items: center;
+    gap: 8px; /* Відстань між стрілкою та текстом */
+    
+    /* Зовнішній вигляд */
+    padding: 10px 20px;
+    margin: 20px 0; /* Відступ від сусідніх елементів */
+    border: none;
+    border-radius: 6px;
+    
+    /* Кольори */
+    background-color: #007bff; /* Яскравий синій фон */
+    color: #ffffff; /* Білий текст */
+    
+    /* Текст */
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none; /* Важливо для тегу <a> або Link */
+    
+    /* Інтерактивність */
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.back-button:hover {
+    background-color: #0056b3; /* Темніший синій при наведенні */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.back-button::before {
+    /* Додаємо стрілку назад */
+    content: '←'; 
+    font-size: 18px;
+}
+
+.country-image {
+    width: 500px;
+    height: 300px;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin: 20px 0;
+}
+
+/* Наприклад, якщо ви назвете його .trip-description */
+.trip-description {
+    white-space: pre-wrap; 
+    word-break: break-word; /* Додатковий захист для довгих слів без пробілів */
+    
+    background-color: #fff;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 25px;
+}
+
+.sum{
+    font-size: 25px;
+}
+
+.sumDays{
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.sumContainer{
+    background-color: #fff;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.long-text-container {
+    /* Примусово переносить дуже довгі слова, щоб вони не виходили за межі */
+    word-break: break-word; 
+    
+    /* Також варто додати, щоб запобігти прокручуванню: */
+    overflow-wrap: break-word; 
+}
+
+@media (max-width: 768px) {
+    .trip-detail-page {
+        padding: 70px 15px 15px 15px;
+    }
+    
+    .back-button {
+        top: 10px;
+        left: 10px;
+        padding: 8px 15px;
+        font-size: 14px;
+    }
+
+    .country-image {
+        width: 100%; /* Повна ширина на мобільних */
+        height: 200px;
+    }
+    
+    .sumContainer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .sumDays {
+        margin-bottom: 5px;
+    }
+}

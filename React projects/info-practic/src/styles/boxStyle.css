@@ -1,0 +1,112 @@
+/* Стилі для кожної секції країни */
+.country-section {
+    padding: 40px;
+    margin-bottom: 30px;
+    background-color: #ffffff; /* Білий фон для чистоти */
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Легка тінь */
+    transition: 0.5s;
+}
+
+.country-section:hover{
+    background-color: #ededed;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+/* Красивий роздільник */
+.section-divider {
+    border: none;
+    height: 1px;
+    background-color: #ddd;
+    margin: 20px 0;
+}
+
+/* Заголовок */
+.country-title {
+    color: #004a80; /* Темно-синій, щоб виділявся */
+    margin-bottom: 10px;
+}
+
+.content-layout {
+    display: flex;
+    gap: 30px; /* Відстань між блоками */
+}
+
+.text-info {
+    flex: 60%; /* Займає більшу частину простору (наприклад, 60%) */
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+.country-rate {
+    /* Важливо, щоб він займав повну ширину, щоб опуститися вниз */
+    display: block; 
+    clear: both; /* Гарантує, що він не обтікає жоден елемент (якщо були float) */
+    margin-top: 30px; /* Додаємо відступ зверху */
+    font-weight: bold;
+}
+
+.visual-assets {
+    flex: 50%; /* Займає меншу частину простору (наприклад, 40%) */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* Вирівнює прапор і карту праворуч */
+}
+
+.country-flag {
+    width: 100%; /* Прапор займає всю доступну ширину */
+    max-width: 250px;
+    border: 1px solid #000;
+    margin-bottom: 15px;
+}
+
+.map-container {
+    width: 500px;
+    height: 300px; /* Фіксована висота для карти */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .country-section {
+        padding: 15px;
+        margin-left: 10px;
+        margin-right: 10px;
+    }
+    
+    .content-layout {
+        flex-direction: column; /* Вертикальне розташування для мобільних */
+        gap: 15px; /* Менший відступ між блоками */
+    }
+
+    .text-info,
+    .visual-assets {
+        flex: auto; /* Займають повну ширину */
+    }
+    
+    .visual-assets {
+        /* Змінюємо порядок: карта/прапор йдуть першими (order: 1) */
+        order: 1;
+        align-items: center; /* Центруємо карту і прапор на мобільному */
+    }
+    
+    .text-info {
+        /* Текст йде другим (order: 2) */
+        order: 2;
+    }
+
+    .country-flag,
+    .map-container {
+        max-width: 100%; /* Карта і прапор займають всю ширину контейнера */
+        width: 100%;
+        /* На мобільному карта займає менше місця по висоті */
+        height: 200px; 
+    }
+    
+    .country-flag {
+        /* Центруємо прапор, якщо він не 100% ширини */
+        margin: 0 auto 15px auto; 
+    }
+}
